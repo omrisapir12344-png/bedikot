@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>דף בדיקה - Freshdesk Widget</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      line-height: 1.6;
+      background: #f7f7f8;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    h1 { color: #2c3e50; }
+    .status {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #eef6ff;
+      border: 1px solid #cfe4ff;
+      font-size: 14px;
+    }
+    code {
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      direction: ltr;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>דף בדיקה - Freshdesk Chat Widget</h1>
+    <p>הדף הזה משמש לבדיקת הטמעת ה-widget של Freshdesk. אם ההטמעה תקינה, אמור להופיע כפתור צ'אט (בדרך כלל בפינה הימנית/שמאלית התחתונה של המסך).</p>
+
+    <div class="status" id="status">
+      ⏳ טוען את ה-widget...
+    </div>
+
+    <p>פרטי ההטמעה:</p>
+    <ul>
+      <li>Host: <code>https://gavco.freshdesk.com</code></li>
+      <li>Widget ID: <code>01KWF48C3P5YCMQ8RDF5NN6WPE</code></li>
+    </ul>
+  </div>
+
+  <!-- Freshdesk Widget Script -->
+  <script>
+    function initFreshdesk() {
+      window.fdWidget.init({
+        token: "01KWF487HV5F1TGDWRGFV6J6FH",
+        host: "https://gavco.freshdesk.com",
+        widgetId: "01KWF48C3P5YCMQ8RDF5NN6WPE"
+      });
+      document.getElementById('status').innerHTML = '✅ ה-widget נטען בהצלחה';
+    }
+    function initialize(i,t){
+      var e;
+      i.getElementById(t)?initFreshdesk():((e=i.createElement("script")).id=t,e.async=!0,e.src="https://gavco.freshdesk.com/webchat/js/widget.js",e.onload=initFreshdesk,e.onerror=function(){document.getElementById('status').innerHTML='❌ שגיאה בטעינת ה-widget - בדוק את החיבור לאינטרנט או את פרטי ה-widget';},i.head.appendChild(e));
+    }
+    function initiateCall(){initialize(document,"Freshdesk-js-sdk")}
+    window.addEventListener?window.addEventListener("load",initiateCall,!1):window.attachEvent("load",initiateCall,!1);
+  </script>
+</body>
+</html>
